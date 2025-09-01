@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class Category extends Model
+{
+    use HasFactory;
+    
+    protected $fillable = [
+        'name',
+        'slug',
+        'description',
+    ];
+
+    public function providers(): HasMany
+    {
+        return $this->hasMany(Provider::class);
+    }
+    
+    public function activeProviders(): HasMany
+    {
+        return $this->hasMany(Provider::class)->where('is_active', true);
+    }
+    
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+}

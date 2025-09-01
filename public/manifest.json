@@ -1,0 +1,20 @@
+{
+    "name": "Каталог поставщиков услуг",
+    "short_name": "Поставщики",
+    "description": "Каталог поставщиков услуг с фильтрацией по категориям",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#f8f9fa",
+    "theme_color": "#2563eb",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ],
+    "categories": ["business", "productivity"],
+    "lang": "ru"
+}

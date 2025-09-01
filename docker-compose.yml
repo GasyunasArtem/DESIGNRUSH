@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: provider_catalog_app
+    restart: unless-stopped
+    working_dir: /var/www/
+    volumes:
+      - ./:/var/www
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - provider_catalog_network
+
+  webserver:
+    image: nginx:alpine
+    container_name: provider_catalog_nginx
+    restart: unless-stopped
+    ports:
+      - "8001:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
+    networks:
+      - provider_catalog_network
+
+  db:
+    image: mysql:8.0
+    container_name: provider_catalog_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: provider_catalog
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: root
+      MYSQL_USER: provider_catalog
+      SERVICE_TAGS: dev
+      SERVICE_NAME: mysql
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./docker/mysql/data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/my.cnf
+    networks:
+      - provider_catalog_network
+
+  redis:
+    image: redis:alpine
+    container_name: provider_catalog_redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    networks:
+      - provider_catalog_network
+
+networks:
+  provider_catalog_network:
+    driver: bridge
+volumes:
+  dbdata:
+    driver: local
